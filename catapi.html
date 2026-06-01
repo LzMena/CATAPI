@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATAPI</title>
+</head>
+<body>
+
+    <h2>¿Que entendí que era o hace una api?</h2>
+    <p>  Una API es como un conector de dos aplicaciones, Lo que hace es dejarte usar funciones de
+         otra página o programa en tu propio proyecto para no tener que programar todo desde cero. Por ejemplo cuando entras a una aplicación y se ve el mapa de 
+         Google ahí metido, es porque la app se conecta con Google a través de una API para mostrar el mapa de manera facil, y esto ahorra un montón de tiempo
+          porque es como pedirle prestados datos o herramientas a otra plataforma.</p>
+
+    <button id="btnGato">IMAGEN DE GATOS</button>
+    <br><br>
+    
+    <img id="foto" width="300px">
+
+    <script>
+        const boton = document.getElementById("btnGato");
+        const imagen = document.getElementById("foto");
+
+        async function obtener() {
+            const api = await fetch("https://api.thecatapi.com/v1/images/search");
+            const datos = await api.json();
+
+            const imagenGato = datos[0].url;
+
+            imagen.src = imagenGato;
+        }
+
+        boton.addEventListener("click", obtener);
+
+        obtener();
+    </script>
+    
+</body>
+</html>
